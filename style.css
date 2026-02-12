@@ -1,0 +1,494 @@
+/* =============================
+   GLOBAL RESET & BASE
+============================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-overflow-scrolling: touch;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* =============================
+   INTRO SPLASH
+============================== */
+body:not(.show-main) {
+  overflow: hidden; /* lock scroll saat intro aktif */
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease;
+}
+
+#intro h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+#intro p {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+
+#intro button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+body.show-main #intro {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#mainContent {
+  min-height: 100vh;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+body:not(.show-main) #mainContent {
+  display: none;
+}
+
+body.show-main #mainContent {
+  opacity: 1;
+}
+
+/* =============================
+   COLOR SYSTEM
+============================== */
+:root {
+  --bg: #050505;
+  --card: #0f0f0f;
+  --text: #ffffff;
+  --muted: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #ffffff;
+}
+
+body.dark {
+  --bg: #050505;
+  --card: #0f0f0f;
+  --text: #ffffff;
+  --muted: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #ffffff;
+}
+
+body.light {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.08);
+  --accent: #0f172a;
+}
+
+/* =============================
+   NAVBAR
+============================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(16px);
+  background: rgba(0, 0, 0, 0.7);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 22px;
+  height: 64px;
+  transition: transform 0.25s ease;
+}
+
+.navbar.hide {
+  transform: translateY(-100%);
+}
+
+body.light .navbar {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+}
+
+.navbar .brand {
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.navbar .links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-self: center;
+}
+
+.navbar .links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.navbar .links a:hover {
+  color: var(--text);
+}
+
+.toggle {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-left: 8px;
+  justify-self: end;
+}
+
+.hamburger {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* =============================
+   SECTION BASE
+============================== */
+section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: auto;
+  scroll-margin-top: 80px;
+}
+
+h2 {
+  font-size: clamp(24px, 2.6vw, 32px);
+  margin-bottom: 20px;
+  letter-spacing: 0.4px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+/* =============================
+   GRID
+============================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* =============================
+   CARD BASE
+============================== */
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  transition: 0.35s ease;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.18),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: 0.35s ease;
+  z-index: 0;
+}
+
+.card * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+body.light .card:hover {
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* =============================
+   LUXURY TIER
+============================== */
+.card.luxury {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.01)
+  );
+  box-shadow: 0 18px 60px rgba(255, 255, 255, 0.06);
+}
+
+.card.luxury::before {
+  opacity: 0.5;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.35),
+    transparent 75%
+  );
+}
+
+/* =============================
+   LIGHT MODE CARD UPGRADE
+============================== */
+body.light .card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.06),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+body.light .card.luxury {
+  background: linear-gradient(145deg, #ffffff, #f8fafc);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* =============================
+   PRICE & LIST
+============================== */
+.price {
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 800;
+  margin: 8px 0 12px;
+}
+
+ul {
+  padding-left: 18px;
+  margin-bottom: 14px;
+}
+
+li {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* =============================
+   BUTTON
+============================== */
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+body.light .btn:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* =============================
+   BACK TO TOP
+============================== */
+#topBtn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 14px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: bold;
+  cursor: pointer;
+  display: none;
+}
+
+/* =============================
+   GLOBAL SMOOTH TRANSITION
+============================== */
+.card:active {
+  transform: scale(0.98);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* =============================
+   REVEAL ANIMATION
+============================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================
+   MOBILE DRAWER
+============================== */
+
+@media (max-width: 768px) {
+  section {
+    padding: 64px 16px;
+  }
+
+  .grid {
+    gap: 16px;
+  }
+
+  .navbar {
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .navbar .brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .navbar .links {
+    position: fixed;
+    top: 64px;
+    left: -100%;
+    width: 25vw;
+    min-width: 200px;
+    max-width: 260px;
+    height: calc(100vh - 64px);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 0;
+    padding: 20px 18px;
+    gap: 16px;
+    transition: 0.3s ease;
+    border-right: 1px solid var(--border);
+  }
+
+  .navbar .links.active {
+    left: 0;
+  }
+
+  .navbar .links a {
+    font-size: 16px;
+    width: 100%;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    margin: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  section {
+    padding: 96px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .navbar {
+    transition: none;
+  }
+
+  .card:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
